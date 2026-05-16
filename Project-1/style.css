@@ -1,0 +1,432 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+    background-color: black;
+}
+
+main {
+    height: 100%;
+    width: 100%;
+    padding: 20px;
+    gap: 15px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.2fr 1fr; 
+    /* Changed rows to 5 segments to allow the exhibition box to sit in the middle */
+    grid-template-rows: 0.4fr 0.4fr 0.35fr 0.25fr 0.8fr; 
+    grid-template-areas:
+        "topleft-1 topleft-2 topright-1 topright-2"
+        "topleft-1 topleft-2 topright-1 right"
+        "bottomleft exhibition topright-1 right"
+        "bottomleft bottom-1 topright-1 right"
+        "bottomleft bottom-2 bottom bottom"
+    ;
+}
+
+#topleft-1 {
+    grid-area: topleft-1;
+    
+    background-color: #a155f5;
+    border-radius: 30px;
+}
+#topleft-1 img{
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+#topleft-2 {
+    grid-area: topleft-2;
+    background-color: #171719;
+    border-radius: 30px;
+    display: flex;
+    justify-content: center; /* Aligns horizontally */
+    align-items: center;     /* Aligns vertically */
+
+}
+/* Style for the new Exhibition div */
+#exhibition {
+    grid-area: exhibition;
+    background-color: #171719;
+    border-radius: 30px;
+    color: white;
+    font-family: 'google sans', sans-serif;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+}
+
+#exhibition .loc {
+    font-size: 10px;
+    color: #888;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+#exhibition h2 {
+    font-size: 14px;
+    text-transform: uppercase;
+    line-height: 1.2;
+}
+
+#exhibition .link {
+    font-size: 10px;
+    color: #444;
+}
+#topleft-2 img{
+
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+   
+   
+}
+
+#topright-1 {
+    font-family: google sans;
+    grid-area: topright-1;
+    font-size: 25;
+    color: aliceblue;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    padding-left: 40px;
+    padding-top: 25px;
+    
+    background-color: #171719;
+    border-radius: 30px;
+    
+}
+.divider {
+    height: 1px;
+    background-color: #333; /* Dark grey line to match the theme */
+    margin: 10px 20px;     /* Adds space around the line */
+    width: 80%;            /* Keeps it from touching the box edges */
+}
+
+#topright-2 {
+    grid-area: topright-2;
+    background-color: #a155f5;
+    border-radius: 30px;
+    display: flex;
+    justify-content: space-evenly; /* Evenly spaces the two blocks */
+    align-items: center;
+    color: white;
+    font-family: 'google sans', sans-serif;
+    padding: 0 10px;
+}
+
+/* Style for each icon+text group */
+.info-block {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.info-block i {
+    font-size: 40px; /* Makes the icons larger like the image */
+}
+
+.info-block span {
+    font-size: 11px; /* Small, compact text as seen in the design */
+    line-height: 1.2;
+    font-weight: 500;
+}
+
+/* The vertical divider line */
+.vertical-line {
+    width: 1px;
+    height: 40%; /* Only takes up the middle portion of the height */
+    background-color: rgba(255, 255, 255, 0.3); /* Subtle white line */
+}
+#bottomleft {
+    grid-area: bottomleft;
+    background-color: #171719;
+    border-radius: 30px;
+    border: 1px solid #d6f156;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    font-family: 'google sans', sans-serif;
+    position: relative;
+}
+
+/* 1. Header Section with line break fix */
+.butusic-header h1 {
+    font-size: 80px;
+    color: white;
+    line-height: 0.8;
+    letter-spacing: -2px;
+    font-weight: 900;
+}
+
+.butusic-header p {
+    color: #a155f5;
+    font-size: 14px;
+    font-weight: 700;
+    margin-top: 15px;
+    letter-spacing: 1px;
+    line-height: 1.2; /* Ensures spacing between the two lines of text */
+}
+
+/* 2. The Grey Line in between */
+.horizontal-grey-line {
+    width: 100%;
+    height: 1px;
+    background-color: #333; /* Grey color as requested */
+    margin: 20px 0;
+}
+
+/* 3. Bitcoin Section */
+.bitcoin-promo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.b-icon {
+    background-color: #d6f156;
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    color: #171719;
+}
+
+.bitcoin-promo p {
+    color: white;
+    font-size: 12px;
+    line-height: 1.3;
+}
+
+/* 4. Barcode Section */
+.barcode-area img {
+    width: 100%;
+    filter: invert(1);
+    height: 60px;
+    object-fit: stretch;
+}
+
+/* 1. Header Section */
+.butusic-header h1 {
+    font-size: 80px; /* Large impactful font */
+    color: white;
+    line-height: 0.8;
+    letter-spacing: -2px;
+    font-weight: 900;
+}
+
+.butusic-header span {
+    color: #a155f5; /* Purple subtitle */
+    font-size: 14px;
+    font-weight: 700;
+    margin-top: 10px;
+    letter-spacing: 1px;
+}
+
+/* 2. Bitcoin Section */
+.bitcoin-promo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 40px 0;
+}
+
+.b-icon {
+    background-color: #d6f156; /* Lime background */
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    color: #171719;
+}
+
+.bitcoin-promo p {
+    color: white;
+    font-size: 12px;
+    line-height: 1.3;
+}
+
+/* 3. Barcode Section */
+.barcode-area {
+    width: 100%;
+}
+
+.barcode-area img {
+    width: 100%;
+    filter: invert(1); /* Inverts a black barcode to white */
+    height: 60px;
+    object-fit: stretch;
+}
+
+
+#bottom-1 {
+    grid-area: bottom-1;
+    background-color: #171719;
+    border-radius: 30px;
+    display: flex;
+    justify-content: space-evenly; /* Spaces icons equally across the box */
+    align-items: center;           /* Centers them vertically */
+    padding: 0 10px;
+}
+
+.award-icon {
+    width: 50px;
+    height: 50px;
+    background-color: white;       /* White circle background */
+    border-radius: 50%;            /* Makes it a perfect circle */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.award-icon i {
+    color: #171719;                /* Dark icon color to contrast the white */
+    font-size: 24px;
+}
+
+#bottom-2 {
+    grid-area: bottom-2;
+    background-color: #d6f156; /* Lime background */
+    border-radius: 30px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-family: 'google sans', sans-serif;
+    color: #171719; /* Dark text for contrast */
+}
+
+/* The QR Code container */
+.qr-section {
+    background-color: #171719;
+    color: #d6f156;
+    padding: 10px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.qr-section i {
+    font-size: 40px;
+}
+
+/* Text and Arrow logic */
+.app-text {
+    flex: 1;
+}
+
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.app-header span {
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+}
+
+.app-header i {
+    font-size: 18px;
+}
+
+.app-text p {
+    font-size: 11px;
+    line-height: 1.3;
+    font-weight: 500;
+    opacity: 0.8;
+}
+#right {
+    grid-area: right;
+    background-color: #d6f156;
+    border-radius: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: end;
+}
+#right img{
+    width: 80%;
+    height: auto;
+    object-fit: contain;
+}
+
+
+#bottom {
+    grid-area: bottom;
+    background-color: white;
+    border-radius: 30px;
+    padding: 30px 40px;
+    display: flex;
+    justify-content: space-between; /* Pushes text to left and rating to right */
+    align-items: center;
+    font-family: 'google sans', sans-serif;
+}
+
+/* Left side text */
+.bottom-left-content h1 {
+    font-size: 40px;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 15px;
+    color: #171719;
+    margin-bottom: 80px;
+}
+
+.bottom-left-content p {
+    font-size: 20px;
+    color: #666;
+}
+
+/* Right side content */
+.bottom-right-content {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 60px;
+}
+
+.rating-score {
+    font-size: 60px;
+    font-weight: 700;
+    display: block;
+    color: #171719;
+}
+
+.stars {
+    color: #d6f156; /* The lime color for the stars */
+    font-size: 20px;
+}
+
+/* The Purple Button */
+.review-btn {
+    background-color: #a155f5;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 15px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}

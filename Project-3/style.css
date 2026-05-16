@@ -1,0 +1,279 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+    background-color: white;
+    overflow: hidden; /* Prevents stray scrollbars */
+}
+
+main {
+    height: 100vh; /* Fill the full viewport height */
+    width: 100vw;  /* Fill the full viewport width */
+    display: grid;
+    gap: 10px;     /* Adjusted gap for better fit, change to 20px if preferred */
+    padding: 10px; /* Optional: adds space between the grid and the screen edge */
+    
+    /* Using 'fr' instead of '%' allows the browser to subtract the gap first */
+    grid-template-columns: 16.22fr 2.70fr 8.11fr 1.35fr 13.51fr 16.22fr 13.51fr 1.35fr 8.11fr 2.70fr 16.22fr;
+    grid-template-rows: 11.88fr 23.76fr 2.97fr 8.91fr 8.91fr 2.97fr 11.88fr 8.91fr 1.98fr 17.83fr;
+    
+    grid-template-areas:
+        "nav nav nav nav nav nav nav nav nav nav nav"
+        "white1 topleft topleft centertop centertop centertop centertop centertop righttop righttop white2"
+        "white1 topleft topleft hor-1 hor-1 center hor-2 hor-2 righttop righttop white2"
+        "white1 topleft topleft ver-1 leftcenter-1 center rightcenter-1 ver-2 righttop righttop white2"
+        "white1 ver-3 left left leftcenter-1 center rightcenter-1 right right ver-4 white2"
+        "white1 ver-3 left left leftcenter-2 center rightcenter-1 right right ver-4 white2"
+        "white1 ver-3 left left leftcenter-2 center rightcenter-2 right right ver-4 white2"
+        "white1 bighor-1 bighor-1 bighor-1 leftcenter-2 center rightcenter-2 bighor-2 bighor-2 bighor-2 white2"
+        "white1 bighor-1 bighor-1 bighor-1 hor-3 center hor-4 bighor-2 bighor-2 bighor-2 white2"
+        "white1 footer footer footer footer footer footer footer footer footer white2";
+}
+#main img{
+    position: absolute;
+    top: -1000px;
+}
+
+/* Keep your existing #id styles for grid-area and colors below */
+#nav { grid-area: nav; background-color: #fffefe;
+display: flex;
+justify-content: space-between;
+font-family: google sans; 
+font-size: 20px;
+padding-top: 20px;}
+
+#one{
+    padding-left: 20px;
+}
+#two{
+    
+    display: flex;
+    margin-left: -20px;
+    gap: 20px;
+}
+
+#three{
+    display: flex;
+    gap: 20px;
+    padding-right: 30px;
+}
+
+
+#topleft { grid-area: topleft; background-color: #ffffff;
+display: flex;
+flex-direction: column;
+justify-content: center;
+font-family: google sans;
+font-size: 20px;
+font-weight: 400;
+padding-top: 70px;}
+
+#topleft img{
+    margin-left: 12px;
+    width: 30%;
+    height: 25%;
+}
+
+#sm{
+    font-size: 15px;
+}
+
+#centertop { grid-area: centertop; background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+justify-content: center;
+align-items: center;
+font-family: google sans;
+font-size: 60px;
+font-weight: 800;}
+
+#same{
+    display: flex;
+}
+
+#righttop { grid-area: righttop; background-color: #ffffff;
+display: flex;
+
+justify-content: flex-start;
+align-items: center;
+padding-top: 50px}
+
+#righttop img{
+    padding-top: 50px;
+    width: 75%;
+    height: 75%;
+}
+
+#ver-1 { grid-area: ver-1; background-color: #ffffff; }
+#ver-2 { grid-area: ver-2; background-color: #ffffff; }
+#ver-3 { grid-area: ver-3; background-color:#ffffff; }
+#ver-4 { grid-area: ver-4; background-color: #ffffff; }
+
+#hor-1 { grid-area: hor-1; background-color: #ffffff; }
+
+#hor-1 img{
+    margin-left: 30px;
+    width:25%;
+    height: 60%;
+}
+#hor-2 { grid-area: hor-2; background-color: #ffffff; }
+#hor-3 { grid-area: hor-3; background-color:#ffffff; }
+#hor-4 { grid-area: hor-4; background-color: #ffffff; }
+
+#center { grid-area: center; background-color: #fed340; border-radius: 20px;}
+
+#center img{
+    width: 100%;
+    height: 100%;
+    
+}
+
+#rightcenter-1 { grid-area: rightcenter-1; background-color:#f98a42; border-radius: 30px; 
+display:flex;
+justify-content: center;}
+#rightcenter-1 img{
+    width: 80%;
+    height: 100%;
+}
+
+
+#rightcenter-2 { grid-area: rightcenter-2; background-color:#00a0ee; border-radius: 20px; }
+
+#rightcenter-2 img{
+    width: 100%;
+    height: 100%;
+}
+#leftcenter-1 { grid-area: leftcenter-1; background-color: #f1d6a8;
+display: flex;
+justify-content: center;
+border-radius: 20px; }
+
+#leftcenter-1 img{
+    width: 80%;
+    height: 100%;
+}
+#leftcenter-2 { grid-area: leftcenter-2; background-color:#24b8ae; border-radius: 20px; }
+
+#leftcenter-2 img{
+    width: 100%;
+    height: 100%;
+}
+
+#left { grid-area: left; background-color: #feb249; border-radius: 20px;}
+
+#left img{
+    width: 100%;
+    height: 100%;
+}
+#right { grid-area: right; background-color: #77b68e; border-radius: 20px; }
+
+#right img{
+    width: 100%;
+    height: 100%;
+}
+
+#bighor-1 { grid-area: bighor-1; background-color: #fdfdfd;
+display: flex;
+justify-content: flex-start; 
+align-items: flex-end;
+padding-left: 43px;}
+#bighor-2 { grid-area: bighor-2; background-color: #ffffff;
+font-family: google sans;
+font-size: 18px;
+font-weight: 700;
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+}
+
+#bighor-2 img{
+    position: relative;
+left: 100px
+}
+
+#footer { grid-area: footer; background-color: #ffffff;
+display: flex; 
+justify-content: space-between;
+padding-left: 50px;
+font-family: google sans;}
+
+#right0{
+    display: flex;
+}
+#num{
+    padding-top: 35px;
+    padding-right: 15px;
+    font-size: 30px;
+}
+
+#top{
+    font-size: 12px;
+}
+#bot{
+    padding-top: 17px;
+}
+
+#arrow{
+    padding-left: 20px;
+    padding-top: 27px;
+    font-size: 45px;
+}
+#but1{
+    padding: 10px 15px;
+    margin-top: 50px;
+    background-color: #ffffff;
+    border-radius: 10px;
+}
+
+#white1 { grid-area: white1; background-color: #ffffff; }
+#white2 { grid-area: white2; background-color: #ffffff; }
+
+/* 1. Establish the positioning context on your main container */
+main {
+    position: relative; /* This keeps the absolute-positioned flowers inside the container */
+}
+
+/* 2. Create the base styling for all flowers so they float on top */
+.flower {
+    position: absolute;
+    font-size: 24px;   /* Adjust size to match your layout scale */
+    z-index: 10;        /* Ensures they sit nicely above your background grids */
+    pointer-events: none; /* Prevents the flowers from blocking clicks on buttons/links underneath */
+}
+
+/* 3. Pinpoint each individual flower based on the reference layout */
+
+/* Sunflower - Top Left area, near the "Summer Collection" text */
+
+
+/* Pink Flower - Top Right area, balancing the header heading */
+#flower-pink-top {
+    top: 19%;
+    right: 20%;
+    font-size: 40px;
+}
+
+/* Yellow Flower - Middle Left area, floating above the striped-shirt image */
+
+
+/* Pink Flower - Bottom Center-Left area, near the signature */
+#flower-pink-bottom {
+    bottom: 10%;
+    left: 43%;
+    font-size: 40px;
+}
+
+#downl{
+    position: relative;
+    left: 280px;
+}
+#slash{
+    position: relative;
+    left: 700px;
+    bottom: 85px;
+}
